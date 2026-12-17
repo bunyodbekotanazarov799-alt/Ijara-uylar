@@ -1,0 +1,223 @@
+{% load static %}<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kalit Ijara</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600;700&display=swap&subset=latin,latin-ext,cyrillic">
+<link rel="stylesheet" href="{% static 'listings/style.css' %}">
+</head>
+<body>
+
+<header class="hero">
+  <svg class="hero-art" viewBox="0 0 200 120" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+    <rect x="10" y="10" width="180" height="100"/><path d="M10 65h90M100 10v100M100 60h90M160 10v50M130 60v50"/>
+    <path d="M10 65a14 14 0 0 1 14 -14" /><path d="M100 80a14 14 0 0 0 14 14"/>
+  </svg>
+  <div class="wrap">
+    <nav class="nav" aria-label="Asosiy">
+      <div class="brand">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v4M21 12v3"/></svg>
+        Kalit
+      </div>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="#eelonlar" data-i18n="nav_listings">Eʼlonlar</a>
+          <a href="#qanday" data-i18n="nav_how">Qanday ishlaydi</a>
+          <a href="#savollar" data-i18n="nav_faq">Savollar</a>
+          <a href="#qoshish" data-i18n="nav_add">Eʼlon qoʻshish</a>
+          <a href="#moderatsiya" id="navMod" hidden></a>
+          <a href="/login/?next=/" id="navAuth" hidden></a>
+        </div>
+        <div class="tools">
+          <div class="langs" role="group" aria-label="Til / Язык">
+            <button type="button" data-lang="uz" aria-pressed="true">UZ</button>
+            <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+          </div>
+          <button type="button" class="iconbtn" id="themeBtn" aria-label="Mavzu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <div class="hero-copy">
+      <p class="pill" data-i18n="pill">Namunaviy birinchi versiya: shartnoma va depozit hali ulanmagan</p>
+      <h1 data-i18n="hero_h1">Toshkentda ijara: soxta eʼlonsiz, brokersiz.</h1>
+      <p class="lead" data-i18n="hero_lead">Kalit faqat tekshirilgan uy egalari va uylarni koʻrsatadi. Shartnoma elektron, depozit alohida hisobda saqlanadi.</p>
+      <p class="fact"><span data-i18n="fact_pre"></span><a href="https://uz.kursiv.media/uz/2026-08-21/ijara-uy-joy-bozori-toshkentda-kvartira-topish-qanday-qiyinlashdi/" target="_blank" rel="noopener" data-i18n="fact_link"></a><span data-i18n="fact_post"></span></p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="filters" id="filters" data-i18n-aria="f_aria" aria-label="Qidiruv filtrlari">
+      <div class="field">
+        <label for="fDistrict" data-i18n="f_district">Tuman</label>
+        <select id="fDistrict"></select>
+      </div>
+      <div class="field">
+        <span class="lbl" id="roomsLbl" data-i18n="f_rooms">Xonalar soni</span>
+        <div class="seg" role="group" aria-labelledby="roomsLbl" id="fRooms">
+          <button type="button" data-v="all" aria-pressed="true" data-i18n="f_all">Hammasi</button>
+          <button type="button" data-v="1" aria-pressed="false">1</button>
+          <button type="button" data-v="2" aria-pressed="false">2</button>
+          <button type="button" data-v="3" aria-pressed="false">3+</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="fPrice" data-i18n="f_maxprice">Eng yuqori narx</label>
+        <input id="fPrice" type="range" min="200" max="1000" step="50" value="1000">
+        <div class="range-out num"><span>$200</span><strong id="fPriceOut"></strong></div>
+      </div>
+      <div class="field checks">
+        <label class="check" for="fVerified"><input id="fVerified" type="checkbox"><span data-i18n="f_verified">Faqat tekshirilganlar</span></label>
+        <label class="check" for="fMetro"><input id="fMetro" type="checkbox"><span data-i18n="f_metro">Metro yaqinida</span></label>
+        <label class="check" for="fSaved"><input id="fSaved" type="checkbox"><span id="fSavedLbl"></span></label>
+      </div>
+      <div class="field full">
+        <span class="lbl" id="amLbl" data-i18n="f_amen">Qulayliklar</span>
+        <div class="chips-row" id="fAmen" role="group" aria-labelledby="amLbl"></div>
+      </div>
+      <details class="budget">
+        <summary data-i18n="b_title">Byudjet yordamchisi</summary>
+        <div class="b-body">
+          <div class="field">
+            <label for="bIncome" data-i18n="b_income">Oylik daromad, $</label>
+            <input id="bIncome" type="number" inputmode="numeric" min="0" max="100000" placeholder="1800">
+          </div>
+          <button class="btn" type="button" id="bApply" data-i18n="b_apply">Qoʻllash</button>
+          <p class="hint" data-i18n="b_hint"></p>
+        </div>
+      </details>
+    </section>
+
+    <section class="results" id="eelonlar" aria-labelledby="resTitle">
+      <div class="bar">
+        <div>
+          <h2 id="resTitle" data-i18n="res_title">Eʼlonlar</h2>
+          <p id="count" class="num" aria-live="polite"></p>
+        </div>
+        <div class="ctrls">
+          <div class="sort">
+            <label for="fSort" data-i18n="sort_label">Saralash</label>
+            <select id="fSort">
+              <option value="new" data-i18n="sort_new">Yangilari oldin</option>
+              <option value="asc" data-i18n="sort_asc">Arzonlari oldin</option>
+              <option value="desc" data-i18n="sort_desc">Qimmatlari oldin</option>
+              <option value="area" data-i18n="sort_area">Katta maydon oldin</option>
+              <option value="ppm" data-i18n="sort_ppm">m² narxi arzon oldin</option>
+            </select>
+          </div>
+          <div class="vt" role="group" data-i18n-aria="v_label" aria-label="Koʻrinish">
+            <button type="button" data-view="grid" aria-pressed="true" data-i18n="v_grid">Katak</button>
+            <button type="button" data-view="list" aria-pressed="false" data-i18n="v_list">Roʻyxat</button>
+          </div>
+        </div>
+      </div>
+      <div class="achips" id="chips" hidden></div>
+      <details class="mapbox" open>
+        <summary data-i18n="map_title">Tumanlar sxemasi</summary>
+        <p class="map-sub" data-i18n="map_sub"></p>
+        <div class="tiles" id="tiles"></div>
+      </details>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section class="how" id="qanday" aria-labelledby="howTitle">
+      <h2 id="howTitle" data-i18n="how_title">Qanday ishlaydi</h2>
+      <p class="sub" data-i18n="how_sub">Har bir ijara bir xil tartibda oʻtadi, shuning uchun ikkala tomon ham nima kutishini biladi.</p>
+      <ol class="steps">
+        <li><h3 data-i18n="s1_t">Egasi tekshiriladi</h3><p data-i18n="s1_p"></p></li>
+        <li><h3 data-i18n="s2_t">Shartnoma tuziladi</h3><p data-i18n="s2_p"></p></li>
+        <li><h3 data-i18n="s3_t">Depozit saqlanadi</h3><p data-i18n="s3_p"></p></li>
+        <li><h3 data-i18n="s4_t">Baho qoldiriladi</h3><p data-i18n="s4_p"></p></li>
+      </ol>
+    </section>
+
+    <section class="faq" id="savollar" aria-labelledby="faqTitle">
+      <h2 id="faqTitle" data-i18n="faq_title">Koʻp soʻraladigan savollar</h2>
+      <p class="sub" data-i18n="faq_sub"></p>
+      <div class="qa">
+        <details><summary data-i18n="q1_q"></summary><p data-i18n="q1_a"></p></details>
+        <details><summary data-i18n="q2_q"></summary><p data-i18n="q2_a"></p></details>
+        <details><summary data-i18n="q3_q"></summary><p data-i18n="q3_a"></p></details>
+        <details><summary data-i18n="q4_q"></summary><p data-i18n="q4_a"></p></details>
+      </div>
+    </section>
+
+    <section class="add" id="qoshish" aria-labelledby="addTitle">
+      <h2 id="addTitle" data-i18n="add_title">Uyingizni ijaraga qoʻying</h2>
+      <p class="sub" data-i18n="add_sub"></p>
+      <div class="add-grid">
+        <form class="form" id="form" novalidate>
+          <div class="field"><label for="aDistrict" data-i18n="f_district">Tuman</label><select id="aDistrict" required></select></div>
+          <div class="field"><label for="aRooms" data-i18n="f_rooms">Xonalar soni</label><select id="aRooms" required></select></div>
+          <div class="field"><label for="aArea" data-i18n="a_area">Maydon, m²</label><input id="aArea" type="number" inputmode="numeric" min="10" max="500" placeholder="55"></div>
+          <div class="field"><label for="aFloor" data-i18n="a_floor">Qavat</label><input id="aFloor" type="number" inputmode="numeric" min="1" max="60" placeholder="4"></div>
+          <div class="field"><label for="aFloors" data-i18n="a_floors">Uy necha qavatli</label><input id="aFloors" type="number" inputmode="numeric" min="1" max="60" placeholder="9"></div>
+          <div class="field"><label for="aPrice" data-i18n="a_price">Oylik narx, $</label><input id="aPrice" type="number" inputmode="numeric" min="50" max="5000" placeholder="450"></div>
+          <div class="field"><label for="aPhone" data-i18n="a_phone">Telefon</label><input id="aPhone" type="tel" inputmode="tel" placeholder="+998 90 123 45 67" autocomplete="tel"></div>
+          <div class="field"><label for="aMetro" data-i18n="a_metro">Metro (ixtiyoriy)</label><input id="aMetro" type="text" maxlength="40" data-i18n-ph="a_metro_ph" placeholder="Masalan, Minor"></div>
+          <div class="field full"><span class="lbl" id="aAmenLbl" data-i18n="a_amen">Qulayliklar (ixtiyoriy)</span><div class="amen-grid" id="aAmen" role="group" aria-labelledby="aAmenLbl"></div></div>
+          <div class="field full"><label for="aNote" data-i18n="a_note">Izoh (ixtiyoriy)</label><textarea id="aNote" maxlength="300" data-i18n-ph="a_note_ph" placeholder="Jihozlar, hovli, ijara muddati…"></textarea></div>
+          <div class="field full"><label class="check" for="aConsent"><input id="aConsent" type="checkbox"><span data-i18n="a_consent">Hujjatlarimni tekshirish uchun taqdim etaman</span></label></div>
+          <div class="full actions">
+            <button class="btn" type="submit" id="aSubmit" data-i18n="a_submit">Eʼlonni yuborish</button>
+            <p class="msg" id="formMsg" role="alert"></p>
+          </div>
+        </form>
+        <aside class="pv" aria-live="polite">
+          <h3 data-i18n="pv_title">Eʼlon shunday koʻrinadi</h3>
+          <div id="pvCard"></div>
+        </aside>
+      </div>
+    </section>
+    <section class="mine" id="meningElonlarim" aria-labelledby="mineTitle" hidden>
+      <h2 id="mineTitle" data-i18n="mine_title">Mening eʼlonlarim</h2>
+      <p class="sub" data-i18n="mine_sub"></p>
+      <div class="mine-list" id="mineList"></div>
+    </section>
+
+    <section class="mod" id="moderatsiya" aria-labelledby="modTitle" hidden>
+      <h2 id="modTitle" data-i18n="mod_title">Moderatsiya</h2>
+      <p class="sub" data-i18n="mod_sub"></p>
+      <h3 class="mod-h" id="modPendTitle"></h3>
+      <div class="mine-list" id="modQueue"></div>
+      <h3 class="mod-h" id="modPubTitle"></h3>
+      <div class="mine-list" id="modPub"></div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-i18n="foot_note"></p>
+    <p id="sync"></p>
+  </div>
+</footer>
+
+<div class="cmpbar" id="cmpBar" hidden>
+  <div class="cmpin">
+    <strong id="cmpTxt"></strong>
+    <div class="cmpbtns">
+      <button class="btn" type="button" id="cmpOpen" data-i18n="cmp_open">Koʻrish</button>
+      <button class="btn ghost" type="button" id="cmpClear" data-i18n="cmp_clear">Tozalash</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="scrim" id="scrim"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle" tabindex="-1" id="sheet">
+    <button class="x" id="mClose" type="button" aria-label="Yopish">×</button>
+    <div id="mBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="{% static 'listings/app.js' %}"></script>
+</body>
+</html>
